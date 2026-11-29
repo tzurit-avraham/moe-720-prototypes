@@ -1339,6 +1339,10 @@ html:has(.landing) {
   font-weight: var(--ds-font-weight-bold);
 }
 
+.proto-switch[hidden] {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .proto-switch {
     bottom: var(--ds-space-4);
@@ -1815,6 +1819,10 @@ a.lesson-step-current:hover {
 }
 
 .lesson-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--ds-tone-2);
 }
 
@@ -1837,7 +1845,17 @@ a.lesson-step-current:hover {
   white-space: nowrap;
 }
 
-/* Student view controls (teacher previews the unit as a student): label + control groups, separated by 1px dividers */
+/* Student view controls (teacher previews the unit as a student): level, language and their shared note,
+   kept together as one unit at the end of the bar. Same 16px rhythm as the bar. */
+.lesson-bar-settings {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  align-self: stretch;
+  min-width: 0;
+}
+
+/* Label + control groups, separated by 1px dividers */
 .lesson-bar-group {
   display: flex;
   align-items: center;
@@ -1869,19 +1887,39 @@ a.lesson-step-current:hover {
   text-align: start;
 }
 
-/* Selects in the bar: fixed 120px trigger. A menu with a note is wider so the note fits,
-   and grows into the page (the triggers sit near the left edge). */
+/* Selects in the bar: fixed 120px trigger; the menu is as wide as the trigger and anchors to its start (right) edge */
 .lesson-bar-select .ds-select {
   width: calc(var(--ds-space-16) + var(--ds-space-10) + var(--ds-space-4)); /* 120px */
 }
 
-.lesson-noted-select .ds-select-menu {
-  width: calc(var(--ds-space-16) * 3.5); /* 224px */
-  left: 0;
-  right: auto;
+.lesson-bar-select .ds-select-menu {
+  width: 100%;
+  min-width: 0;
+  right: 0;
+  left: auto;
 }
 
-/* ===== Prototype-only: note at the top of a select menu (DS candidate) =====
+/* ===== Prototype-only: always-visible note in the lesson bar (DS candidate) =====
+   Says that changing level or language restarts the unit. Both select triggers reference it
+   with aria-describedby. Small regular text, Tone 2, info icon. */
+.lesson-bar-note {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  margin: 0;
+  color: var(--ds-tone-2);
+  font-size: var(--ds-font-size-3);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-16);
+  white-space: nowrap;
+}
+
+.lesson-bar-note ds-icon {
+  flex-shrink: 0;
+}
+
+/* ===== Prototype-only: note at the top of a select menu (earlier version, DS candidate) =====
+   Shown when the bar has data-note="menu" (switch panel, Cmd/Ctrl+0).
    The DS menu has no slot for a hint. Tone 7 box, small text, info icon. */
 .lesson-menu-note {
   display: flex;
@@ -1893,11 +1931,34 @@ a.lesson-step-current:hover {
   background: var(--ds-tone-7);
   color: var(--ds-tone-2);
   font-size: var(--ds-font-size-3);
+  font-weight: var(--ds-font-weight-regular);
   line-height: var(--ds-line-height-16);
 }
 
 .lesson-menu-note ds-icon {
   flex-shrink: 0;
+}
+
+/* That version's menu is wider so the note fits, and grows into the page (the triggers sit near the left edge) */
+.lesson-bar[data-note="menu"] .lesson-bar-select .ds-select-menu {
+  width: calc(var(--ds-space-16) * 3.5); /* 224px */
+  left: 0;
+  right: auto;
+}
+
+/* Only one version shows at a time */
+.lesson-bar[data-note="bar"] .lesson-menu-note,
+.lesson-bar[data-note="menu"] .lesson-bar-note {
+  display: none;
+}
+
+/* Narrower screens: the unit name truncates first; then the note wraps to two lines,
+   which still fits inside the 47px bar, so the bar height never changes */
+@media (max-width: 1100px) {
+  .lesson-bar-note {
+    min-width: 0;
+    white-space: normal;
+  }
 }
 
 .lesson-frame {

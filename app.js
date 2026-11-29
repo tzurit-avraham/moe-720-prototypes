@@ -186,6 +186,63 @@
   }
 })();
 
+// ===== Prototype-only: restart-note version switch (lesson.html) =====
+// Cmd/Ctrl+0 shows or hides a floating panel that switches the lesson bar between
+// the note inside each menu ("menu") and one shared note next to the selects ("bar").
+// lesson-content.html (the iframe) forwards the shortcut here, so it works wherever focus is.
+(function () {
+  function isToggleKey(e) {
+    return (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey &&
+      (e.key === '0' || e.code === 'Digit0' || e.code === 'Numpad0');
+  }
+
+  // Inside the lesson iframe: pass the shortcut up to the shell page
+  if (document.querySelector('.lesson-content') && window.parent !== window) {
+    document.addEventListener('keydown', function (e) {
+      if (!isToggleKey(e)) return;
+      e.preventDefault();
+      window.parent.postMessage('proto-note-panel-toggle', '*');
+    });
+    return;
+  }
+
+  var panel = document.getElementById('proto-note-panel');
+  var bar = document.getElementById('lesson-bar');
+  if (!panel || !bar) return;
+
+  var triggers = bar.querySelectorAll('.lesson-bar-select .ds-select');
+
+  function togglePanel() {
+    panel.hidden = !panel.hidden;
+  }
+
+  // Only the shared bar note is referenced; the in-menu note sits inside the listbox
+  function setVersion(version) {
+    bar.setAttribute('data-note', version);
+    triggers.forEach(function (t) {
+      if (version === 'bar') t.setAttribute('aria-describedby', 'lesson-restart-note');
+      else t.removeAttribute('aria-describedby');
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (isToggleKey(e)) {
+      e.preventDefault();
+      togglePanel();
+    } else if (e.key === 'Escape' && !panel.hidden && panel.contains(document.activeElement)) {
+      panel.hidden = true;
+    }
+  });
+
+  window.addEventListener('message', function (e) {
+    if (e.data === 'proto-note-panel-toggle') togglePanel();
+  });
+
+  document.getElementById('proto-note-switch').addEventListener('ds-change', function (e) {
+    setVersion(e.detail.value);
+  });
+})();
+
 // ===== Unit page (unit.html) =====
 // Renders the unit and its lessons from data.js. Static front end: the only
 // working controls are the play buttons, which open the lesson page.

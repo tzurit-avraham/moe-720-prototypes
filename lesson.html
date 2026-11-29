@@ -55,45 +55,52 @@
       </aside>
 
       <main class="lesson-main">
-        <div class="lesson-bar">
+        <div class="lesson-bar" id="lesson-bar" data-note="bar">
           <a class="lesson-back" href="unit.html"><ds-icon name="arrow-right" size="16"></ds-icon><span>חזרה ל-<span dir="ltr">English</span></span></a>
           <span class="lesson-name" dir="ltr">Unit 1: Send a Message!</span>
           <div class="lesson-bar-spacer"></div>
           <span class="lesson-mode-pill"><ds-icon name="visible" size="16"></ds-icon><span>צפייה כתלמיד</span></span>
           <span class="lesson-bar-divider" aria-hidden="true"></span>
           <!-- Student view settings (teacher previews as a student): level and native language.
-               Both are DS selects; a note at the top of each menu says that switching restarts the unit. -->
-          <div class="lesson-bar-group">
-            <span class="lesson-bar-label" id="lesson-level-label">רמה</span>
-            <div class="ds-select-wrapper lesson-bar-select lesson-noted-select">
-              <button class="ds-select" aria-haspopup="listbox" aria-labelledby="lesson-level-label">
-                <span>A1</span>
-                <ds-icon class="ds-select-chevron" name="chevron-down" size="16"></ds-icon>
-              </button>
-              <div class="ds-select-menu" role="listbox">
-                <div class="lesson-menu-note"><ds-icon name="info-circle" size="16"></ds-icon><span>החלפת רמה תתחיל את היחידה מההתחלה</span></div>
-                <button class="ds-select-item" role="option" aria-selected="true" data-value="A1"><span class="ds-select-item-label">A1</span><ds-icon class="ds-select-item-trailing" name="check" size="16"></ds-icon></button>
-                <button class="ds-select-item" role="option" data-value="A2"><span class="ds-select-item-label">A2</span></button>
-                <button class="ds-select-item" role="option" data-value="B1"><span class="ds-select-item-label">B1</span></button>
-                <button class="ds-select-item" role="option" data-value="B2"><span class="ds-select-item-label">B2</span></button>
+               Both are DS selects. One shared, always-visible note after them (left of the language select in RTL)
+               says that switching restarts the unit; both triggers point to it with aria-describedby,
+               so screen readers read it on focus.
+               Prototype-only: data-note on the bar switches between that version ("bar") and the earlier one
+               with a note at the top of each menu ("menu"). Press Cmd/Ctrl+0 to open the switch panel. -->
+          <div class="lesson-bar-settings" role="group" aria-label="הגדרות תצוגת תלמיד">
+            <div class="lesson-bar-group">
+              <span class="lesson-bar-label" id="lesson-level-label">רמה</span>
+              <div class="ds-select-wrapper lesson-bar-select">
+                <button class="ds-select" aria-haspopup="listbox" aria-labelledby="lesson-level-label" aria-describedby="lesson-restart-note">
+                  <span>A1</span>
+                  <ds-icon class="ds-select-chevron" name="chevron-down" size="16"></ds-icon>
+                </button>
+                <div class="ds-select-menu" role="listbox">
+                  <div class="lesson-menu-note"><ds-icon name="info-circle" size="16" aria-hidden="true"></ds-icon><span>החלפת רמה תתחיל את היחידה מההתחלה</span></div>
+                  <button class="ds-select-item" role="option" aria-selected="true" data-value="A1"><span class="ds-select-item-label">A1</span><ds-icon class="ds-select-item-trailing" name="check" size="16"></ds-icon></button>
+                  <button class="ds-select-item" role="option" data-value="A2"><span class="ds-select-item-label">A2</span></button>
+                  <button class="ds-select-item" role="option" data-value="B1"><span class="ds-select-item-label">B1</span></button>
+                  <button class="ds-select-item" role="option" data-value="B2"><span class="ds-select-item-label">B2</span></button>
+                </div>
               </div>
             </div>
-          </div>
-          <span class="lesson-bar-divider" aria-hidden="true"></span>
-          <div class="lesson-bar-group">
-            <span class="lesson-bar-label" id="lesson-lang-label">שפת אם</span>
-            <div class="ds-select-wrapper lesson-bar-select lesson-noted-select">
-              <button class="ds-select" aria-haspopup="listbox" aria-labelledby="lesson-lang-label">
-                <span>עברית</span>
-                <ds-icon class="ds-select-chevron" name="chevron-down" size="16"></ds-icon>
-              </button>
-              <div class="ds-select-menu" role="listbox">
-                <div class="lesson-menu-note"><ds-icon name="info-circle" size="16"></ds-icon><span>החלפת שפה תתחיל את היחידה מההתחלה</span></div>
-                <button class="ds-select-item" role="option" aria-selected="true" data-value="he"><span class="ds-select-item-label">עברית</span><ds-icon class="ds-select-item-trailing" name="check" size="16"></ds-icon></button>
-                <button class="ds-select-item" role="option" data-value="ar"><span class="ds-select-item-label">ערבית</span></button>
-                <button class="ds-select-item" role="option" data-value="en"><span class="ds-select-item-label">אנגלית</span></button>
+            <span class="lesson-bar-divider" aria-hidden="true"></span>
+            <div class="lesson-bar-group">
+              <span class="lesson-bar-label" id="lesson-lang-label">שפת אם</span>
+              <div class="ds-select-wrapper lesson-bar-select">
+                <button class="ds-select" aria-haspopup="listbox" aria-labelledby="lesson-lang-label" aria-describedby="lesson-restart-note">
+                  <span>עברית</span>
+                  <ds-icon class="ds-select-chevron" name="chevron-down" size="16"></ds-icon>
+                </button>
+                <div class="ds-select-menu" role="listbox">
+                  <div class="lesson-menu-note"><ds-icon name="info-circle" size="16" aria-hidden="true"></ds-icon><span>החלפת שפה תתחיל את היחידה מההתחלה</span></div>
+                  <button class="ds-select-item" role="option" aria-selected="true" data-value="he"><span class="ds-select-item-label">עברית</span><ds-icon class="ds-select-item-trailing" name="check" size="16"></ds-icon></button>
+                  <button class="ds-select-item" role="option" data-value="ar"><span class="ds-select-item-label">ערבית</span></button>
+                  <button class="ds-select-item" role="option" data-value="en"><span class="ds-select-item-label">אנגלית</span></button>
+                </div>
               </div>
             </div>
+            <p class="lesson-bar-note" id="lesson-restart-note"><ds-icon name="info-circle" size="16" aria-hidden="true"></ds-icon><span>שינוי רמה או שפה יתחיל את היחידה מחדש</span></p>
           </div>
         </div>
         <iframe class="lesson-frame" src="lesson-content.html" title="תוכן השיעור"></iframe>
@@ -104,7 +111,18 @@
 
   </div>
 
+  <!-- Prototype-only: floating switch between the two note versions (not part of the real page).
+       Hidden until Cmd/Ctrl+0. -->
+  <div class="proto-switch" id="proto-note-panel" hidden>
+    <span class="proto-switch-label" id="proto-note-label">הודעת התחלה מחדש</span>
+    <div class="ds-segmented" role="radiogroup" aria-labelledby="proto-note-label" id="proto-note-switch">
+      <button class="ds-segmented-item" role="radio" aria-checked="false" data-value="menu"><span>בתוך הרשימה</span></button>
+      <button class="ds-segmented-item" role="radio" aria-checked="true" data-value="bar"><span>ליד הרשימות</span></button>
+    </div>
+  </div>
+
   <script src="ds/ds-icons.js"></script>
   <script src="ds/ds.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
